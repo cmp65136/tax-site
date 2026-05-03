@@ -1,0 +1,241 @@
+/* ================= BASE RESET ================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* ================= LAYOUT ================= */
+header {
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+section {
+    background-color: #ffffff;
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* ================= HEADINGS ================= */
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+}
+
+/* ================= FORMS ================= */
+form {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    font-weight: 600;
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+label:first-of-type {
+    margin-top: 0;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 0.5rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+    color: #6b7280;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+input:disabled {
+    background-color: #f3f4f6;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ================= BUTTONS ================= */
+button {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.6rem 1.1rem;
+    margin-top: 1rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background-color: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+    transition: transform 0.1s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ================= TIP METHOD RADIO BUTTONS ================= */
+.tip-method {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: #f9fafb;
+    border-radius: 6px;
+}
+
+.tip-method label {
+    display: inline-block;
+    margin-right: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tip-method input[type="radio"] {
+    margin-right: 0.5rem;
+    cursor: pointer;
+}
+
+/* ================= TIP BUTTONS ================= */
+.tip-buttons {
+    margin-bottom: 1.5rem;
+}
+
+.tip-btn {
+    background-color: #10b981;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+    margin-right: 0.5rem;
+    margin-top: 0;
+}
+
+.tip-btn:hover:not(:disabled) {
+    background-color: #059669;
+}
+
+.tip-btn.active {
+    background-color: #047857;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4);
+}
+
+/* ================= OUTPUT TEXT ================= */
+p {
+    font-size: 1.05rem;
+    margin: 0.75rem 0;
+}
+
+p:first-of-type {
+    margin-top: 1.5rem;
+}
+
+span {
+    font-weight: 700;
+    color: #111827;
+    font-size: 1.15rem;
+}
+
+#taxresult,
+#totalresult,
+#tipresult,
+#finaltotalresult {
+    display: inline-block;
+    min-width: 80px;
+    text-align: left;
+}
+
+#totalresult,
+#finaltotalresult {
+    color: #2563eb;
+    font-size: 1.25rem;
+}
+
+/* ================= ANIMATIONS ================= */
+.total-update {
+    animation: pop 0.25s ease;
+}
+
+@keyframes pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* ================= MOBILE FRIENDLY ================= */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    section {
+        padding: 1.25rem;
+    }
+
+    .tip-method {
+        padding: 0.75rem;
+    }
+
+    .tip-method label {
+        display: block;
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    .tip-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .tip-btn {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+    }
+}

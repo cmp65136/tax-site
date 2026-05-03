@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Calculator</title>
+    <link rel="stylesheet" href="css/tax.css">
+</head>
+<body>
+    <header>
+        <h1>Tax Information</h1>
+    </header>
+    <main>
+        <!-- ================= TAX SECTION ================= -->
+        <section>
+            <h2>Tax Calculator</h2>
+            <form id="taxForm">
+                <label for="billamount">Enter bill amount:</label>
+                <input type="number" id="billamount" name="billamount" step="0.01" min="0" placeholder="45.99" required>
+
+                <label for="taxamount">Enter sales tax amount:</label>
+                <input type="number" id="taxamount" name="taxamount" step="0.01" min="0" max="1" placeholder="0.06 (6%)" required>
+
+                
+            </form>
+
+            <p>Tax amount: <span id="taxresult"></span></p>
+            <p>Total Bill (Including Tax): <span id="totalresult"></span></p>
+        </section>
+
+        <!-- ================= TIP SECTION ================= -->
+        <section>
+            <h2>Now, let's add a Tip!</h2>
+
+            <div class="tip-method">
+                <label>
+                    <input type="radio" name="tip-method" value="pre" checked>
+                    Tip on Subtotal (Pre-Tax)
+                </label>
+                <label>
+                    <input type="radio" name="tip-method" value="post">
+                    Tip on Total (Post-Tax)
+                </label>
+            </div>
+
+            <div class="tip-buttons">
+                <button type="button" class="tip-btn" data-tip="15">15%</button>
+                <button type="button" class="tip-btn" data-tip="18">18%</button>
+                <button type="button" class="tip-btn" data-tip="20">20%</button>
+            </div>
+
+            <form id="tipform">
+                <label for="tipamount">Enter Custom Tip Percentage:</label>
+                <input type="number" id="tipamount" name="tipamount" step="0.5" min="0" max="100" placeholder="15 or 18.5">
+
+                <label for="tipdollars">Or, Enter Custom Dollar Amount:</label>
+                <input type="number" id="tipdollars" name="tipdollars" step="1" min="0" placeholder="10.00">
+
+                <button type="submit">Calculate Tip</button>
+            </form>
+
+            <p>Tip amount: <span id="tipresult"></span></p>
+            <p>Total Bill (Including Tax and Tip): <span id="finaltotalresult"></span></p>
+        </section>
+    </main>
+
+    <script src="js/test1.js"></script>
+</body>
+</html>
